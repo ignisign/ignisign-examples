@@ -12,7 +12,7 @@ export const checkBearerToken = (req, res, next) => {
   if (token && token.startsWith('Bearer ')) {
     const accessToken = token.substring(7);
 
-    jwt.verify(accessToken, secretKey, (err, decoded) => {
+    jwt.verify(accessToken, secretKey, { algorithms: ['HS256'] }, (err, decoded) => {
       if (err) {
         res.status(401).json({ error: 'Unauthorized' });
       } else {
@@ -30,7 +30,8 @@ export const generateBearerToken = () => {
   const payload = {};
 
   const options = {
-    expiresIn: '1h'
+    expiresIn: '1h',
+    algorithm: 'HS256'
   };
 
   const token = jwt.sign(payload, secretKey, options);

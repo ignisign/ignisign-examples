@@ -15,7 +15,7 @@ Before starting, ensure you have:
 ## Getting Started
 
 1. Clone the repository and create a `.env` file following the `.env.example`.
-2. Install dependencies using `yarn install` or `npm install`.
+2. Install dependencies with `pnpm install` so the security overrides in `package.json` are applied. `yarn install` and `npm install` ignore those overrides, and `yarn.lock` is not kept in sync with them.
 3. Set up and launch a compatible backend, such as our [Ignisign Node Example](https://github.com/ignisign/ignisign-examples/tree/main/ignisign-node), to handle API calls.
 4. Start the application with `yarn start`.
 

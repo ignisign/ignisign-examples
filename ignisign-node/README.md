@@ -17,10 +17,11 @@ This is the backend server for the Ignisign example application, demonstrating v
 
 ## Getting Started
 
-1. Install dependencies:
+1. Install dependencies with pnpm so the security overrides in `package.json` are applied:
    ```
-   npm install
+   pnpm install
    ```
+   `npm install` and `yarn` ignore `pnpm.overrides`.
 
 2. Configure environment variables:
    - Copy `.env.example` to `.env` and fill in the necessary values.
