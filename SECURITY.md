@@ -287,5 +287,6 @@ The frontend uses react-scripts 4 (webpack-dev-server 3, svgo 1, postcss 7 plugi
 overrides are scoped to the major each consumer already uses (or omitted where no patched release exists in that
 major). Remaining advisories in these build-time packages require migrating off react-scripts 4.
 
-`pnpm.overrides` are what `pnpm install` applies. `npm install` and `yarn install` ignore them. The committed
-`ignisign-js/yarn.lock` is not kept in sync with those overrides.
+`pnpm.overrides` are what `pnpm install` applies. `npm install` and `yarn install` ignore them.
+`ignisign-js/yarn.lock` was removed because it was not kept in sync with those overrides; `pnpm-lock.yaml` is the
+only lockfile.
