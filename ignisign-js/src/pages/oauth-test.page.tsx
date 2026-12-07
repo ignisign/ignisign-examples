@@ -308,8 +308,8 @@ export const OAuthTestPage: React.FC = () => {
             {showTokenTester && (
               <OAuthTokenTester
                 showTokenInfo={true}
-                onRefreshSuccess={(newTokens) => {
-                  console.log('Tokens refreshed successfully:', newTokens);
+                onRefreshSuccess={() => {
+                  console.log('Tokens refreshed successfully');
                 }}
               />
             )}
