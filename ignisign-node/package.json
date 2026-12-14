@@ -2,7 +2,9 @@
   "name": "@ignisign/example-backend",
   "version": "4.1.0",
   "license": "MIT",
-  "node": ">=18",
+  "engines": {
+    "node": ">=22.24.0 <23 || >=24.24.0 <25 || >=26.15.0"
+  },
   "scripts": {
     "start": "node dist/server.js",
     "build": "tsc -b",

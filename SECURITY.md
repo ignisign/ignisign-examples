@@ -290,3 +290,10 @@ major). Remaining advisories in these build-time packages require migrating off 
 `pnpm.overrides` are what `pnpm install` applies. `npm install` and `yarn install` ignore them.
 `ignisign-js/yarn.lock` was removed because it was not kept in sync with those overrides; `pnpm-lock.yaml` is the
 only lockfile.
+
+## Runtime
+
+Run these examples on Node.js 22.24.0, 24.24.0, or 26.15.0, or a later release on those lines. Those are the
+9 December 2026 security releases. Node.js 20 reached end of life on 30 April 2026 and did not receive that
+release. There is no container image in this repository to pin; `package.json` `engines.node` records the
+same range.

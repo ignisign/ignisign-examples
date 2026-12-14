@@ -9,7 +9,7 @@
 ## Prerequisites
 
 Before starting, ensure you have:
-- NodeJS (version 18.0.0 or higher)
+- Node.js 22.24.0, 24.24.0, or 26.15.0 (or a later release on those lines). Node.js 20 and older do not include the 9 December 2026 security fixes.
 - NPM or Yarn
 
 ## Getting Started

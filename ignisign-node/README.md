@@ -12,7 +12,7 @@ This is the backend server for the Ignisign example application, demonstrating v
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22.24.0, 24.24.0, or 26.15.0 (or a later release on those lines). Node.js 20 and older are end of life and do not include the 9 December 2026 security fixes.
 - npm or yarn
 
 ## Getting Started
@@ -92,7 +92,7 @@ The sample is a straightforward CRM backend, demonstrating main Ignisign functio
 
 ### Prerequisites
 
-- NodeJS, version 18.0.0 or higher
+- Node.js 22.24.0, 24.24.0, or 26.15.0, or a later release on those lines
 - NPM or Yarn
 
 ### Setup and Usage

@@ -18,7 +18,7 @@ export class OAuthController {
       const result = await this.oauthService.testConnection(accessToken);
       res.json(result);
     } catch (error) {
-      console.error('Error testing connection:', error);
+      console.error('Error testing connection:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
     }
   };
@@ -37,7 +37,7 @@ export class OAuthController {
       const result = await this.oauthService.refreshToken(refreshToken);
       res.json(result);
     } catch (error) {
-      console.error('Error refreshing token:', error);
+      console.error('Error refreshing token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Failed to refresh token', error: error.message });
     }
   };
@@ -56,7 +56,7 @@ export class OAuthController {
       const userInfo = await this.oauthService.getUserInfo(accessToken);
       res.json(userInfo);
     } catch (error) {
-      console.error('Error getting user info:', error);
+      console.error('Error getting user info:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Failed to get user info', error: error.message });
     }
   };
@@ -76,7 +76,7 @@ export class OAuthController {
       const result = await this.oauthService.testIgnisignApi(accessToken);
       res.json(result);
     } catch (error) {
-      console.error('Error testing Ignisign API:', error);
+      console.error('Error testing Ignisign API:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Failed to test Ignisign API', error: error.message });
     }
   };
@@ -95,7 +95,7 @@ export class OAuthController {
       const results = await this.oauthService.runApiTests(accessToken);
       res.json(results);
     } catch (error) {
-      console.error('Error running API tests:', error);
+      console.error('Error running API tests:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Failed to run API tests', error: error.message });
     }
   };
@@ -114,7 +114,7 @@ export class OAuthController {
       const tokens = await this.oauthService.getToken(code, redirectUri, codeVerifier);
       res.json(tokens);
     } catch (error) {
-      console.error('Error exchanging code for token:', error);
+      console.error('Error exchanging code for token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ success: false, message: 'Failed to exchange code for token', error: error.message });
     }
   };
@@ -131,7 +131,7 @@ export class OAuthController {
         ...result
       });
     } catch (error) {
-      console.error('Error getting test refresh token:', error);
+      console.error('Error getting test refresh token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ 
         success: false, 
         message: 'Failed to get test refresh token', 
@@ -157,7 +157,7 @@ export class OAuthController {
         ...result
       });
     } catch (error) {
-      console.error('Error validating token:', error);
+      console.error('Error validating token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ 
         success: false, 
         message: 'Failed to validate token', 
