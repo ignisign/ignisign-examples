@@ -1,7 +1,17 @@
 import * as _ from 'lodash';
 import * as fs from 'fs';
+import * as path from 'path';
 import * as crypto from "crypto";
 import * as uuid from "uuid";
+
+// Keep uploaded names inside the destination folder.
+function safeLeafName(fileName: string | null | undefined): string {
+  const leaf = path.basename(String(fileName ?? '')).replace(/\0/g, '');
+  if (!leaf || leaf === '.' || leaf === '..') {
+    return uuid.v4();
+  }
+  return leaf;
+}
 
 const ALGORITHM     = 'sha256'
 const ENCODING      = 'base64'
@@ -39,7 +49,7 @@ async function getFileHash(input: HashDataInput) : Promise<string>{
 async function saveBufferAsFile(buffer: Buffer, folderPath, fileName = null) : Promise<string>{
 
   return new Promise((resolve, reject) => {
-    const destinationPath = `${folderPath}/${fileName ?? uuid.v4()}`;
+    const destinationPath = path.join(folderPath, safeLeafName(fileName));
     fs.writeFile(destinationPath, buffer, (err) => {
       if (err) {
         console.error('Error when saving buffer as file:' + destinationPath);
@@ -56,8 +66,8 @@ async function saveBufferAsFile(buffer: Buffer, folderPath, fileName = null) : P
 async function saveFileToFolder(filePath, folderPath, fileName = null) : Promise<string>{
   return new Promise((resolve, reject) => {
     
-    const name            = filePath.split('/').pop(); // Extract the file name from the file path
-    const destinationPath = `${folderPath}/${fileName ?? name}`;
+    const name            = path.basename(filePath);
+    const destinationPath = path.join(folderPath, safeLeafName(fileName ?? name));
     const readStream      = fs.createReadStream(filePath);
     const writeStream     = fs.createWriteStream(destinationPath);
 

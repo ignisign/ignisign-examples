@@ -9,13 +9,13 @@
 ## Prerequisites
 
 Before starting, ensure you have:
-- NodeJS (version 18.0.0 or higher)
+- Node.js 22.24.0, 24.24.0, or 26.15.0 (or a later release on those lines). Node.js 20 and older do not include the 9 December 2026 security fixes.
 - NPM or Yarn
 
 ## Getting Started
 
 1. Clone the repository and create a `.env` file following the `.env.example`.
-2. Install dependencies using `yarn install` or `npm install`.
+2. Install dependencies with `pnpm install` so the security overrides in `package.json` are applied. `yarn install` and `npm install` ignore those overrides. The stale `yarn.lock` was removed so Yarn cannot reinstall that older vulnerable tree.
 3. Set up and launch a compatible backend, such as our [Ignisign Node Example](https://github.com/ignisign/ignisign-examples/tree/main/ignisign-node), to handle API calls.
 4. Start the application with `yarn start`.
 

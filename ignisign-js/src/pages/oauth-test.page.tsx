@@ -21,7 +21,6 @@ function generateRandomState() {
            Math.random().toString(36).substring(2, 15);
   }
   
-  console.log('Generated OAuth state:', state);
   return state;
 }
 
@@ -30,11 +29,15 @@ function generateCodeVerifier() {
   // Use only URL-safe characters: alphanumeric plus '-' and '_'
   // Explicitly avoiding problematic characters like '.' and '~'
   const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+  const length = 64;
+  if (!window.crypto || !window.crypto.getRandomValues) {
+    throw new Error('A secure random generator is required for PKCE');
+  }
+  const bytes = new Uint8Array(length);
+  window.crypto.getRandomValues(bytes);
   let result = '';
-  // Generate a code verifier of length 43-128 characters (RFC 7636 recommends min 43)
-  const length = 64; // 64 is a good balance
   for (let i = 0; i < length; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
+    result += chars.charAt(bytes[i] % chars.length);
   }
   return result;
 }
@@ -55,11 +58,6 @@ async function createCodeChallenge(codeVerifier: string) {
     .replace(/\+/g, '-')
     .replace(/\//g, '_')
     .replace(/=+$/, '');
-  
-  console.log('Code verifier:', codeVerifier);
-  console.log('Code verifier length:', codeVerifier.length);
-  console.log('Code challenge:', base64url);
-  console.log('Code challenge length:', base64url.length);
   
   return base64url;
 }
@@ -310,8 +308,8 @@ export const OAuthTestPage: React.FC = () => {
             {showTokenTester && (
               <OAuthTokenTester
                 showTokenInfo={true}
-                onRefreshSuccess={(newTokens) => {
-                  console.log('Tokens refreshed successfully:', newTokens);
+                onRefreshSuccess={() => {
+                  console.log('Tokens refreshed successfully');
                 }}
               />
             )}

@@ -43,8 +43,6 @@ interface DebugData {
     storedState?: string | null;
     codeVerifier?: {
       length: number;
-      prefix: string;
-      suffix: string;
       hasSpecialChars: boolean;
     };
     warnings?: string[];
@@ -138,8 +136,8 @@ export const OAuthCallbackPage: React.FC = () => {
         const errorDescription = searchParams.get('error_description');
 
         debugData.flow.params = {
-          code: code ? `${code.substring(0, 8)}...` : null,
-          state,
+          code: code ? '[REDACTED]' : null,
+          state: state ? '[REDACTED]' : null,
           error,
           errorDescription
         };
@@ -310,9 +308,7 @@ export const OAuthCallbackPage: React.FC = () => {
           }
         }
 
-        // Log code verifier for debugging (only first and last few chars for security)
-        console.log(`Using code_verifier: ${codeVerifier.substring(0, 5)}...${codeVerifier.substring(codeVerifier.length - 5)}`);
-        console.log(`code_verifier length: ${codeVerifier.length}`);
+        console.log('Using code verifier from storage');
         
         // Check for special characters that might cause issues
         const hasSpecialChars = /[.~]/.test(codeVerifier);
@@ -322,8 +318,6 @@ export const OAuthCallbackPage: React.FC = () => {
 
         debugData.flow.codeVerifier = {
           length: codeVerifier.length,
-          prefix: codeVerifier.substring(0, 5),
-          suffix: codeVerifier.substring(codeVerifier.length - 5),
           hasSpecialChars
         };
 
@@ -334,7 +328,7 @@ export const OAuthCallbackPage: React.FC = () => {
         try {
           debugData.tokenExchange = { 
             started: new Date().toISOString(),
-            code: code ? `${code.substring(0, 8)}...` : null
+            code: code ? '[REDACTED]' : null
           };
           
           // Check if this authorization code was already used
@@ -344,9 +338,8 @@ export const OAuthCallbackPage: React.FC = () => {
             processedCodesArray = processedCodes ? JSON.parse(processedCodes) : [];
             
             console.log('Processed codes check:', { 
-              currentCode: code.substring(0, 8) + '...', 
-              processedCodesCount: processedCodesArray.length,
-              processedCodes: processedCodesArray.map((c: string) => c.substring(0, 8) + '...')
+              currentCode: '[REDACTED]', 
+              processedCodesCount: processedCodesArray.length
             });
             
             if (processedCodesArray.includes(code)) {
@@ -380,7 +373,7 @@ export const OAuthCallbackPage: React.FC = () => {
           // Remove the code tracking before the exchange
           // We'll add it after a successful exchange instead
 
-          console.log('Initiating token exchange with code:', code.substring(0, 8) + '...');
+          console.log('Initiating token exchange');
           const tokenData = await OAuthAPI.exchangeCodeForToken({
             code,
             code_verifier: codeVerifier,

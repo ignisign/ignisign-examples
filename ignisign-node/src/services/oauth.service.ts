@@ -6,6 +6,18 @@ import { IgnisignSdk, IgnisignSdkUtilsService } from '@ignisign/sdk';
 const PROVIDER_URL = process.env.OAUTH_PROVIDER_URL || 'http://localhost:3056';
 const IGNISIGN_SERVER_URL = process.env.IGNISIGN_SERVER_URL || 'http://localhost:3101';
 
+// Node's console.error inspects custom Error fields. An axios error carries
+// the request body and Authorization header there, so log only status and message.
+function logOauthFailure(label: string, error: unknown): void {
+  const err = error as { message?: string; response?: { status?: number; data?: { error?: unknown } } };
+  const providerError = err?.response?.data?.error;
+  console.error(label, {
+    message: typeof err?.message === 'string' ? err.message : undefined,
+    status: err?.response?.status,
+    oauthError: typeof providerError === 'string' ? providerError : undefined,
+  });
+}
+
 interface TokenResponse {
   access_token: string;
   token_type: string;
@@ -54,7 +66,7 @@ export class OAuthService {
         userData: response.data
       };
     } catch (error) {
-      console.error('Connection test failed:', error);
+      logOauthFailure('Connection test failed', error);
       return {
         success: false,
         message: error instanceof Error ? error.message : 'Unknown error'
@@ -67,7 +79,8 @@ export class OAuthService {
    */
   async refreshToken(refreshToken: string): Promise<TokenResponse> {
     try {
-      console.log('Refreshing token with refresh token:', refreshToken);
+      // SECURITY: Redact token from logs to prevent information disclosure
+      console.log('Refreshing token with refresh token:', '[REDACTED]');
       
       // Prepare token request parameters
       const tokenParams = new URLSearchParams({
@@ -83,14 +96,15 @@ export class OAuthService {
         }
       });
       
-      console.log('Token refresh successful:', response.data);
+      // SECURITY: Don't log token response which contains sensitive data
+      console.log('Token refresh successful');
       return response.data;
     } catch (error) {
-      console.error('Error refreshing token:', error);
+      logOauthFailure('Error refreshing token', error);
       if (error.response) {
         throw new Error(`Failed to refresh token: ${error.response.data.error || error.response.statusText}`);
       }
-      throw error;
+      throw new Error(error instanceof Error ? error.message : 'Failed to refresh token');
     }
   }
 
@@ -107,11 +121,11 @@ export class OAuthService {
       
       return response.data;
     } catch (error) {
-      console.error('Error getting user info:', error);
+      logOauthFailure('Error getting user info', error);
       if (error.response) {
         throw new Error(`Failed to get user info: ${error.response.statusText}`);
       }
-      throw error;
+      throw new Error(error instanceof Error ? error.message : 'Failed to get user info');
     }
   }
 
@@ -134,7 +148,7 @@ export class OAuthService {
         data: response.data
       };
     } catch (error) {
-      console.error('Error testing Ignisign API:', error);
+      logOauthFailure('Error testing Ignisign API', error);
       return {
         success: false,
         message: error instanceof Error ? error.message : 'Unknown error'
@@ -162,8 +176,8 @@ export class OAuthService {
         tokenType: 'oauth'
       };
     } catch (error) {
-      console.error('Error getting app metadata:', error);
-      throw error;
+      logOauthFailure('Error getting app metadata', error);
+      throw new Error(error instanceof Error ? error.message : 'Failed to get app metadata');
     }
   }
 
@@ -273,7 +287,7 @@ export class OAuthService {
         tokenInfo: response.data
       };
     } catch (error) {
-      console.error('Token validation failed:', error);
+      logOauthFailure('Token validation failed', error);
       return {
         valid: false
       };
@@ -285,10 +299,11 @@ export class OAuthService {
    */
   async getToken(code: string, redirectUri?: string, codeVerifier?: string): Promise<TokenResponse> {
     try {
+      // SECURITY: Redact sensitive parameters from logs
       console.log('Exchanging code for token:', {
-        code: code,
+        code: '[REDACTED]',
         redirectUri: redirectUri,
-        codeVerifier: codeVerifier ? `${codeVerifier.substring(0, 5)}...` : undefined
+        codeVerifier: codeVerifier ? '[REDACTED]' : undefined
       });
       
       // Prepare token request parameters
@@ -318,11 +333,11 @@ export class OAuthService {
       console.log('Token exchange successful');
       return response.data;
     } catch (error) {
-      console.error('Error exchanging code for token:', error);
+      logOauthFailure('Error exchanging code for token', error);
       if (error.response) {
         throw new Error(`Failed to exchange code for token: ${error.response.data.error || error.response.statusText}`);
       }
-      throw error;
+      throw new Error(error instanceof Error ? error.message : 'Failed to exchange code for token');
     }
   }
   
@@ -341,7 +356,7 @@ export class OAuthService {
         expires_in: 86400 // 24 hours
       };
     } catch (error) {
-      console.error('Error generating test refresh token:', error);
+      logOauthFailure('Error generating test refresh token', error);
       throw new Error('Failed to generate test refresh token');
     }
   }

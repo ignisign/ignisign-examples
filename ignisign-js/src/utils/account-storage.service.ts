@@ -190,7 +190,7 @@ export class AccountStorageService {
   saveOAuthState(state: string): void {
     try {
       this.setItem(STORAGE_KEYS.STATE, state);
-      console.log('OAuth state saved:', state.substring(0, 5) + '...');
+      console.log('OAuth state saved');
     } catch (error) {
       console.error('Failed to save OAuth state:', error);
     }

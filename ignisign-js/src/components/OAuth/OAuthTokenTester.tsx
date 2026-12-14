@@ -60,10 +60,8 @@ export const OAuthTokenTester: React.FC<OAuthTokenTesterProps> = ({
   const refreshStorageInfo = () => {
     const info = {
       accountInfo: accountStorage.getAccountInfo(),
-      state: accountStorage.getOAuthState(),
-      codeVerifier: accountStorage.getCodeVerifier() ? 
-        `${accountStorage.getCodeVerifier()?.substring(0, 5)}...` : 
-        null
+      statePresent: !!accountStorage.getOAuthState(),
+      codeVerifierPresent: !!accountStorage.getCodeVerifier()
     };
     setStorageInfo(info);
   };
@@ -275,7 +273,7 @@ export const OAuthTokenTester: React.FC<OAuthTokenTesterProps> = ({
             <div className="mb-4">
               <h4 className="font-medium text-gray-600">Access Token:</h4>
               <div className="bg-gray-100 p-2 rounded text-sm font-mono overflow-x-auto">
-                {tokens.access_token.substring(0, 20)}...
+                [REDACTED]
               </div>
             </div>
           )}
@@ -284,7 +282,7 @@ export const OAuthTokenTester: React.FC<OAuthTokenTesterProps> = ({
             <div className="mb-4">
               <h4 className="font-medium text-gray-600">Refresh Token:</h4>
               <div className="bg-gray-100 p-2 rounded text-sm font-mono overflow-x-auto">
-                {tokens.refresh_token.substring(0, 20)}...
+                [REDACTED]
               </div>
             </div>
           )}

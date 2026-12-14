@@ -12,19 +12,22 @@ This is the backend server for the Ignisign example application, demonstrating v
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 22.24.0, 24.24.0, or 26.15.0 (or a later release on those lines). Node.js 20 and older are end of life and do not include the 9 December 2026 security fixes.
 - npm or yarn
 
 ## Getting Started
 
-1. Install dependencies:
+1. Install dependencies with pnpm so the security overrides in `package.json` are applied:
    ```
-   npm install
+   pnpm install
    ```
+   `npm install` and `yarn` ignore `pnpm.overrides`.
 
 2. Configure environment variables:
    - Copy `.env.example` to `.env` and fill in the necessary values.
    - Make sure to set the OAuth provider URL if needed.
+   - `JWT_SECRET` is required: the server refuses to start without it. Generate one with `openssl rand -base64 32`.
+   - `ALLOWED_ORIGINS` (comma-separated) lists the front-end origins allowed by CORS; defaults to `http://localhost:3456`.
 
 3. Start the development server:
    ```
@@ -89,7 +92,7 @@ The sample is a straightforward CRM backend, demonstrating main Ignisign functio
 
 ### Prerequisites
 
-- NodeJS, version 18.0.0 or higher
+- Node.js 22.24.0, 24.24.0, or 26.15.0, or a later release on those lines
 - NPM or Yarn
 
 ### Setup and Usage
