@@ -35,11 +35,9 @@ export const SealController = (router: Router) => {
 
         const { inputType } = req.body;
         const file = req.file;
-        console.log("file", file, inputType)
-        
+
       const proofBuffer = await SealService.createM2MSeal(file, inputType);
 
-      console.log("proofBuffer", proofBuffer)
       // Create a Readable stream from the proofBuffer
       const proofStream = new Readable({
         read() {

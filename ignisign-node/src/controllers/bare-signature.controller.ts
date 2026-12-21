@@ -18,8 +18,6 @@ export const BareSignatureController = (router: Router) => {
   router.post('/v1/bare-signatures/upload-file', 
     secureUpload.single('file'), async (req: Request & { file: MulterFile }, res: Response, next: NextFunction) => { 
     try {
-      console.log('BareSignatureController : ', req.file);
-
       const title = req.body.title;
       const file  = req.file;
 

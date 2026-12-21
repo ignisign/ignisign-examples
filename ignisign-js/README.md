@@ -9,7 +9,7 @@
 ## Prerequisites
 
 Before starting, ensure you have:
-- Node.js 22.24.0, 24.24.0, or 26.15.0 (or a later release on those lines). Node.js 20 and older do not include the 9 December 2026 security fixes.
+- Node.js 22.24.0, 24.24.0, or 26.15.1 (or a later release on those lines). Node.js 20 and older do not include the 9 December 2026 security fixes. Node.js 26.15.0 is affected by the 17 December 2026 JSON.parse advisory.
 - NPM or Yarn
 
 ## Getting Started

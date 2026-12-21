@@ -429,7 +429,7 @@ export const OAuthCallbackPage: React.FC = () => {
           
           setSuccessMessage('Authentication successful! Access token received.');
         } catch (tokenError) {
-          console.error('Error exchanging code for token:', tokenError);
+          console.error('Error exchanging code for token:', tokenError instanceof Error ? tokenError.name : 'request failed');
           debugData.tokenExchange.error = tokenError.message;
           debugData.tokenExchange.completed = new Date().toISOString();
           

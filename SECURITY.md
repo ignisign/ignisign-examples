@@ -293,7 +293,8 @@ only lockfile.
 
 ## Runtime
 
-Run these examples on Node.js 22.24.0, 24.24.0, or 26.15.0, or a later release on those lines. Those are the
-9 December 2026 security releases. Node.js 20 reached end of life on 30 April 2026 and did not receive that
-release. There is no container image in this repository to pin; `package.json` `engines.node` records the
-same range.
+Run these examples on Node.js 22.24.0, 24.24.0, or 26.15.1, or a later release on those lines. 22.24.0 and
+24.24.0 are the 9 December 2026 security releases. 26.15.1 is the 17 December 2026 release that fixes
+CVE-2026-143945 on the 26.x line; 26.15.0 is still affected. Node.js 22 and 24 are not affected by that
+advisory. Node.js 20 reached end of life on 30 April 2026 and did not receive the December releases. There
+is no container image in this repository to pin; `package.json` `engines.node` records the same range.

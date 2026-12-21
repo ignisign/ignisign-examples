@@ -148,7 +148,7 @@ export const OAuthAPI = {
         }
         
         const errorMessage = `Failed to exchange token: ${(errorData as any).error || response.statusText}\nStatus: ${response.status}\n${errorText || ''}`;
-        console.error(errorMessage);
+        console.error('Failed to exchange token:', { status: response.status, error: (errorData as any).error || response.statusText });
         
         // In case of PKCE verification failure, try to provide more context
         if ((errorData as any).error === 'invalid_grant' || errorText.includes('PKCE')) {
@@ -160,7 +160,7 @@ export const OAuthAPI = {
       
       return await response.json();
     } catch (error) {
-      console.error('Error during token exchange:', error);
+      console.error('Error during token exchange:', error instanceof Error ? error.name : 'request failed');
       throw error;
     }
   },
