@@ -19,7 +19,7 @@ export class OAuthController {
       res.json(result);
     } catch (error) {
       console.error('Error testing connection:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Internal server error', error: error.message });
+      res.status(500).json({ success: false, message: 'Internal server error' });
     }
   };
 
@@ -38,7 +38,7 @@ export class OAuthController {
       res.json(result);
     } catch (error) {
       console.error('Error refreshing token:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Failed to refresh token', error: error.message });
+      res.status(500).json({ success: false, message: 'Failed to refresh token' });
     }
   };
 
@@ -57,7 +57,7 @@ export class OAuthController {
       res.json(userInfo);
     } catch (error) {
       console.error('Error getting user info:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Failed to get user info', error: error.message });
+      res.status(500).json({ success: false, message: 'Failed to get user info' });
     }
   };
 
@@ -77,7 +77,7 @@ export class OAuthController {
       res.json(result);
     } catch (error) {
       console.error('Error testing Ignisign API:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Failed to test Ignisign API', error: error.message });
+      res.status(500).json({ success: false, message: 'Failed to test Ignisign API' });
     }
   };
 
@@ -96,7 +96,7 @@ export class OAuthController {
       res.json(results);
     } catch (error) {
       console.error('Error running API tests:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Failed to run API tests', error: error.message });
+      res.status(500).json({ success: false, message: 'Failed to run API tests' });
     }
   };
 
@@ -115,7 +115,7 @@ export class OAuthController {
       res.json(tokens);
     } catch (error) {
       console.error('Error exchanging code for token:', error instanceof Error ? error.message : 'request failed');
-      res.status(500).json({ success: false, message: 'Failed to exchange code for token', error: error.message });
+      res.status(500).json({ success: false, message: 'Failed to exchange code for token' });
     }
   };
 
@@ -134,8 +134,7 @@ export class OAuthController {
       console.error('Error getting test refresh token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ 
         success: false, 
-        message: 'Failed to get test refresh token', 
-        error: error.message 
+        message: 'Failed to get test refresh token'
       });
     }
   };
@@ -160,8 +159,7 @@ export class OAuthController {
       console.error('Error validating token:', error instanceof Error ? error.message : 'request failed');
       res.status(500).json({ 
         success: false, 
-        message: 'Failed to validate token', 
-        error: error.message 
+        message: 'Failed to validate token'
       });
     }
   };

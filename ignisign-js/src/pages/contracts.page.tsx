@@ -47,8 +47,7 @@ const Contracts = () => {
   const isEmployee = employees?.find(e=>e._id == selectedUserId)
   const currentSignerInfo = isEmployee ? (appContext as Example_AC_Signature)?.EMPLOYEE : (appContext as Example_AC_Signature)?.CUSTOMER
   const isEmbedded = currentSignerInfo?.signerProfile?.integrationMode === IGNISIGN_INTEGRATION_MODE.EMBEDDED
-  console.log('isEmbedded', {isEmbedded, isEmployee, currentSignerInfo, employees, customers, selectedUserId});
-  
+
 
   const doSelectUser = (e) => {
     setSelectedUserId(e)

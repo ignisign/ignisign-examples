@@ -174,8 +174,8 @@ export const OAuthCallbackPage: React.FC = () => {
         debugData.flow.storedState = savedState;
         
         console.log('State check:', { 
-          receivedState: state, 
-          savedState: savedState,
+          receivedState: state ? '[REDACTED]' : null, 
+          savedState: savedState ? '[REDACTED]' : null,
           isStorageAvailable: typeof localStorage !== 'undefined',
           isDevelopment: process.env.NODE_ENV === 'development'
         });
@@ -185,7 +185,7 @@ export const OAuthCallbackPage: React.FC = () => {
         try {
           recoveredState = sessionStorage.getItem('oauth_state');
           if (recoveredState) {
-            console.log('Found backup state in session storage:', recoveredState);
+            console.log('Found backup state in session storage');
             debugData.flow.storedSessionState = recoveredState;
           }
         } catch (e) {
@@ -222,9 +222,6 @@ export const OAuthCallbackPage: React.FC = () => {
         // Handle the state validation result
         if (!isStateValid && !bypassStateValidation) {
           console.error('State validation failed', { 
-            state, 
-            savedState, 
-            recoveredState,
             primaryMatch: (savedState && state === savedState),
             backupMatch: (recoveredState && state === recoveredState)
           });

@@ -35,7 +35,6 @@ export const GlobalContextProvider = ({ children }) => {
       const appContext = await ApiService.getAppContext();
       setAppContext(appContext)
 
-      console.log("appContext", appContext)
       switch (appContext?.appContext?.appType) {
         case IGNISIGN_APPLICATION_TYPE.SIGNATURE:
           const appContextSign = appContext as Example_AC_Signature;

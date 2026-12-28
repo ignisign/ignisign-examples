@@ -20,7 +20,6 @@ export const CustomerController = (router: Router) => {
   router.post('/v1/customers', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const user : MyUser = await UserService.addUser(MY_USER_TYPES.CUSTOMER, req.body);
-      console.log("user controller", user)
       return jsonSuccess(res, user)
     } catch(e) { next(e) }
   })

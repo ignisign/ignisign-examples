@@ -187,7 +187,6 @@ export const OAuthTestPage: React.FC = () => {
       const freshUrl = await prepareOAuthUrl();
       
       console.log('OAuth URL regenerated with fresh state and code verifier');
-      console.log('Redirecting to:', freshUrl);
       
       // In development, add a delay to ensure logs are visible
       if (process.env.NODE_ENV === 'development') {

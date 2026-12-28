@@ -18,8 +18,7 @@ const SignASeal = () => {
   const seal  = useMemo(() => {
     const a           = location?.pathname?.split('/seal/')
     const contractId  = a[1].replace('/sign', '')
-    console.log({seals, contractId});
-    
+
     const seal = seals.find(e=>e._id.toString() === contractId)
     return seal
   }, [location, seals])
@@ -38,8 +37,6 @@ const SignASeal = () => {
   }
 
   useEffect(() => {
-    console.log({seal});
-    
     if(seal){
       getNewSignerAuthSecret()
     }

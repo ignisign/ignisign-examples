@@ -18,7 +18,7 @@
     "@ignisign/public": "4.2.1",
     "@ignisign/sdk": "4.2.0",
     "asn1.js": "^5.4.1",
-    "axios": "^1.21.1",
+    "axios": "1.22.0",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.0",
     "cookie-parser": "^1.4.5",
@@ -62,8 +62,8 @@
   },
   "pnpm": {
     "overrides": {
-      "axios@<0.35.0": "0.35.0",
-      "axios@>=1 <1.21.1": "1.21.1",
+      "axios@<0.36.0": "0.36.0",
+      "axios@>=1 <1.22.0": "1.22.0",
       "lodash@>=4 <4.18.1": "4.18.1",
       "express@>=4 <4.22.3": "4.22.3",
       "body-parser@>=1 <1.20.9": "1.20.9",

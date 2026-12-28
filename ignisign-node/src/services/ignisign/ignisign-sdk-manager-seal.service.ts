@@ -213,11 +213,7 @@ async function createM2mSignatureRequest(
 
     
 
-  console.log("dto createM2mSignatureRequest", dto);
-
   const signResult = await ignisignSdkInstance.signM2M(dto);
-
-  console.log("signResult", signResult);
   const {signatureRequestId, proofBase64, proofType } = signResult;
 
   if(signResult.proofType === IGNISIGN_SIGNATURE_PROOF_TYPE.PDF_WITH_SIGNATURES) {
@@ -227,14 +223,6 @@ async function createM2mSignatureRequest(
       m2mId
     }
   } else if(proofType === IGNISIGN_SIGNATURE_PROOF_TYPE.SIGNED_DATA){
-    const stringProof = Buffer.from(proofBase64, 'base64').toString('utf-8');
-
-    if(documentType === IGNISIGN_DOCUMENT_TYPE.DATA_JSON){
-      console.log("jsonProof", stringProof);
-    } else {
-      console.log("xmlProof", stringProof);
-    }
-
     return {
       signatureRequestId,
       proofBase64,
@@ -372,11 +360,7 @@ async function webhookHandler_LaunchSignatureRequest (params: IgnisignWebhook_Ca
 
   const { signatureRequestExternalId, signatureRequestId, signers: {signersBySide, signersEmbedded} } = content as IgnisignWebhookDto_SignatureRequest;
   const signers = [...signersBySide, ...signersEmbedded] as any
-  console.log({
-    signatureRequestId,
-    signers
-  });
-  
+
   await SealService.addTokenToSigner(signatureRequestId, signers[0].signerId, signers[0].token);
   // _logIfDebug("webhookHandler_LaunchSignatureRequest", {signatureRequestExternalId, signatureRequestId})
 
