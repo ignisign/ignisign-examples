@@ -187,7 +187,6 @@ async function addEmployee(body): Promise<MyUser> {
 /** BARE SIGNATURE */
 
 async function bareSignatureUploadFile(title: string, file: File): Promise<BareSignature> {
-  console.log('bareSignatureUploadFile : ', file);
   const formData = new FormData();
   formData.append('file', file);
   formData.append('title', title);

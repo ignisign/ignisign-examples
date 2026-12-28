@@ -128,15 +128,7 @@ const PKCS7 = asn1.define('PKCS7', function () {
 });
   const pkcs7 = PKCS7.decode(derBuffer, 'der');
 
-  console.log('PKCS7 Content Type:', pkcs7.contentType.join('.'));
-
-
-
-  if (pkcs7.content) {
-    const signedData = pkcs7.content;
-    // Handle the signed data content
-    console.log('Signed Data:', signedData);
-  }
+  // Signed PKCS7 contents stay out of logs.
 
   return '';
 }

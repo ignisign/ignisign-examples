@@ -37,9 +37,6 @@ async function getAuthorizationUrl(bareSignatureId: string) : Promise<string> {
   
   const codeChallenge = IgnisignSdkUtilsService.bareSiganture_GenerateCodeChallenge(bareSignature.codeVerifier);
 
-  console.log("codeChallenge : ", codeChallenge);
-  console.log("bareSignature.codeVerifier : ", bareSignature.codeVerifier);
-
   const { authorizationUrl } = await IgnisignSdkManagerBareSignatureService.getAuthorizationUrl({
     redirectUri   : redirect_uri,
     hashes        : [bareSignature.document.documentHash],
@@ -65,8 +62,6 @@ async function getProofToken(bareSignature : BareSignature) : Promise<string> {
     redirect_uri,
     code            : bareSignature.accessToken,
   };
-
-  console.log('code_verifier : ', dto.code_verifier);
 
   const response : IgnisignBareSignature_ProofAccessToken = await IgnisignSdkManagerBareSignatureService.getBareSignatureProofToken(dto);
 
@@ -215,7 +210,8 @@ async function getBareSignatures() : Promise<BareSignature[]> {
 
 async function saveAccessToken(bareSignatureId: string, token: string) : Promise<void> {
 
-  console.log('saveAccessToken : ', bareSignatureId, token);
+  // SECURITY: Redact token from logs to prevent information disclosure
+  console.log('saveAccessToken : ', bareSignatureId, '[REDACTED]');
 
   await _updateBareSignature(bareSignatureId, { 
     accessToken: token,

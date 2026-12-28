@@ -18,8 +18,7 @@ const SignASeal = () => {
   const seal  = useMemo(() => {
     const a           = location?.pathname?.split('/seal/')
     const contractId  = a[1].replace('/sign', '')
-    console.log({seals, contractId});
-    
+
     const seal = seals.find(e=>e._id.toString() === contractId)
     return seal
   }, [location, seals])
@@ -28,7 +27,7 @@ const SignASeal = () => {
     try {
       setIsLoaded(false)
       const authSecret = await ApiService.getNewSignerAuthSecret(seal.ignisignSignerId)
-      console.log({authSecret});
+      console.log('[REDACTED: authSecret]');
       
       setIgnisignUserAuthSecret(authSecret)
     } catch (error) {
@@ -38,8 +37,6 @@ const SignASeal = () => {
   }
 
   useEffect(() => {
-    console.log({seal});
-    
     if(seal){
       getNewSignerAuthSecret()
     }

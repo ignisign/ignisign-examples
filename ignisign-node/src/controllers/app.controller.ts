@@ -33,7 +33,6 @@ export const AppController = (router: Router) => {
   router.get('/v1/app-context', async (req: Request, res: Response, next: NextFunction) => {
     try {
       const appContext = await IgnisignInitializerService.getAppContext(true);
-      console.log("appContext", appContext)
 
       if(appContext.appType === IGNISIGN_APPLICATION_TYPE.SIGNATURE){
         const { employeeSignerProfileId, customerSignerProfileId } = await UserService.getSignerProfileIds(appContext.appType);
